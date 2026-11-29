@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://yuhgcjiocyhs"]
 
 [ext_resource type="Script" uid="uid://bmc1b1y6a20id" path="res://Scripts/Player.cs" id="1_rpqav"]
+[ext_resource type="PackedScene" uid="uid://bpo1vl8dwreo3" path="res://Scenes/Props/axeHead.tscn" id="2_gntrk"]
+[ext_resource type="PackedScene" uid="uid://d3sj805w2sur3" path="res://Assets/Props/Clover.glb" id="2_kyqiw"]
+[ext_resource type="Script" uid="uid://ckmp24ca04bnt" path="res://Scripts/Reticle.cs" id="4_dewec"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxyyf"]
 height = 2.1
@@ -18,11 +21,18 @@ albedo_color = Color(0, 0.4627451, 1, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rylvo"]
 material = SubResource("StandardMaterial3D_lc1oi")
 
-[node name="Player" type="CharacterBody3D" unique_id=1361991306 node_paths=PackedStringArray("cameraPivot", "camera", "mesh") groups=["Player"]]
+[sub_resource type="CylinderMesh" id="CylinderMesh_lxyyf"]
+top_radius = 0.1
+bottom_radius = 0.1
+
+[node name="Player" type="CharacterBody3D" unique_id=1361991306 node_paths=PackedStringArray("cameraPivot", "camera", "mesh", "AxeSocket", "AttachedHead") groups=["Player"]]
 script = ExtResource("1_rpqav")
 cameraPivot = NodePath("CameraPivot")
 camera = NodePath("CameraPivot/SpringArm3D/Camera3D")
 mesh = NodePath("Mesh")
+Projectile = ExtResource("2_gntrk")
+AxeSocket = NodePath("Mesh/MeshInstance3D2/Marker3D")
+AttachedHead = NodePath("Mesh/MeshInstance3D2/Marker3D/Clover2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1978531866]
 shape = SubResource("CapsuleShape3D_lxyyf")
@@ -39,10 +49,33 @@ light_energy = 15.0
 shadow_enabled = true
 spot_range = 20.0
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Mesh" unique_id=1206297902]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, -0.666, 0, -0.377)
+mesh = SubResource("CylinderMesh_lxyyf")
+
+[node name="Marker3D" type="Marker3D" parent="Mesh/MeshInstance3D2" unique_id=1957102175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95654076, -0.10920201)
+
+[node name="Clover2" parent="Mesh/MeshInstance3D2/Marker3D" unique_id=1040167803 instance=ExtResource("2_kyqiw")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1500140018]
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1784408914]
-transform = Transform3D(1, 0, 0, 0, 0.88699466, 0.46177965, 0, -0.46177965, 0.88699466, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.88699466, 0.46177965, 0, -0.46177965, 0.88699466, 1.3, 0.8, 0)
 spring_length = 5.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1608807941]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=675822109]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=447066823]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/CenterContainer" unique_id=1824758645]
+layout_mode = 2
+script = ExtResource("4_dewec")

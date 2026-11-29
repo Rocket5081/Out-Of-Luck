@@ -22,6 +22,12 @@ public partial class Player : CharacterBody3D, IDamageable
 
 	[Export] public Node3D mesh;
 
+	[Export] public PackedScene Projectile;
+	[Export] public Marker3D AxeSocket;
+	[Export] public Node3D AttachedHead;     
+
+	private bool headAttached = true;
+
 	public override void _Ready(){
 		Health = MaxHealth;
 	}
@@ -34,7 +40,12 @@ public partial class Player : CharacterBody3D, IDamageable
 		}
 		else if (@event.IsActionPressed("attack"))
 		{
-			Input.MouseMode = Input.MouseModeEnum.Captured;
+			if(Input.MouseMode != Input.MouseModeEnum.Captured){
+				Input.MouseMode = Input.MouseModeEnum.Captured;
+			}
+			else{
+				ThrowAxeHead();
+			}
 		}
 	}
 
@@ -103,4 +114,43 @@ public partial class Player : CharacterBody3D, IDamageable
 		}
 		Health -= damage;
 	}
+
+	private void ThrowAxeHead()
+	{
+		if (!headAttached || Projectile == null) return;
+
+		// Find what the center of the screen is pointing at
+		Vector3 rayStart = camera.GlobalPosition;
+		Vector3 rayEnd = rayStart + (-camera.GlobalBasis.Z * 200f);
+
+		var query = PhysicsRayQueryParameters3D.Create(rayStart, rayEnd);
+		query.Exclude = new Godot.Collections.Array<Rid> { GetRid() };
+
+		var result = GetWorld3D().DirectSpaceState.IntersectRay(query);
+		Vector3 aimPoint = result.Count > 0 ? (Vector3)result["position"] : rayEnd;
+
+		Vector3 aimDirection = (aimPoint - AxeSocket.GlobalPosition).Normalized();
+
+		headAttached = false;
+		AttachedHead.Visible = false;
+
+		var head = Projectile.Instantiate<AxeHead>();
+		GetTree().CurrentScene.AddChild(head);
+
+		head.AddCollisionExceptionWith(this);
+		AddCollisionExceptionWith(head);
+
+		head.GlobalPosition = AxeSocket.GlobalPosition;
+		head.LookAt(head.GlobalPosition + aimDirection, Vector3.Up);
+
+		head.ReturnTarget = AxeSocket;
+		head.Returned += OnHeadReturned;
+	}
+
+	private void OnHeadReturned()
+	{
+		headAttached = true;
+		AttachedHead.Visible = true;
+	}
+
 }
