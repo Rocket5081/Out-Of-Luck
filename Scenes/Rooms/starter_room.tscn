@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://yuhgcjiocyhs" path="res://Scenes/Player.tscn" id="4_5cofb"]
 [ext_resource type="PackedScene" uid="uid://cdh3t1ru63lh5" path="res://Scenes/Props/small_coin_pile.tscn" id="6_g3u5p"]
 [ext_resource type="PackedScene" uid="uid://dulmo3u3m4r4j" path="res://Scenes/Props/cauldron.tscn" id="7_er1b1"]
-[ext_resource type="PackedScene" uid="uid://tlosnw0ma3l6" path="res://Scenes/enemy_1.tscn" id="8_d3vdl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lxyyf"]
 size = Vector3(100, 0.5, 150)
@@ -78,6 +77,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.610958, 1.4659617, 9.49973
 
 [node name="Exit_N" type="Marker3D" parent="Exits" unique_id=1969211418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
-
-[node name="Enemy1" parent="." unique_id=1831599995 instance=ExtResource("8_d3vdl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.211424, 0.83349323, 28.444773)

@@ -3,12 +3,19 @@ using System;
 
 public partial class Player : CharacterBody3D, IDamageable
 {
-	public const float Speed = 20.0f;
-	[Export] public float Acceleration {get; set;} = 20.0f;
+	public const float Speed = 15.0f;
+	[Export] public float Acceleration {get; set;} = 70.0f;
 	public const float JumpVelocity = 8.5f;
 	[Export] public float rotationSpeed {get; set;} = 12.0f;
 	[Export] public float MaxHealth = 100f;
 	public float Health;
+
+	[Export] public float dashSpeed = 50.0f;
+	[Export] public float dashDuration = 0.1f;
+	[Export] public float dashCooldown = 3.5f;
+
+	private float dashTimer, cooldownTimer;
+	private Vector3 dashDirection;
 
 	[Export (PropertyHint.Range, "0,1")] public float MouseSensitivity {get; set;} = 0.25f;
 	public float TiltUpperLimit {get; set;} = Mathf.Pi / 3.0f;
@@ -77,11 +84,28 @@ public partial class Player : CharacterBody3D, IDamageable
 		moveDirection.Y = 0.0f;
 		moveDirection = moveDirection.Normalized();
 
+		cooldownTimer -= (float)delta;
+
+		if (Input.IsActionJustPressed("dash") && dashTimer <= 0f && cooldownTimer <= 0f)
+		{
+			dashDirection = moveDirection.Length() > 0.2f ? moveDirection : _lastMovementDirection;
+			dashTimer = dashDuration;
+			cooldownTimer = dashCooldown;
+		}
+
 		Vector3 velocity = Velocity;
-		float yVelocity = velocity.Y;
-		velocity.Y = 0.0f;
-		velocity = velocity.MoveToward(moveDirection * Speed, Acceleration * (float)delta);
-		velocity.Y = yVelocity;
+
+		if(dashTimer > 0.0f){
+			dashTimer -= (float)delta;
+			velocity.X = dashDirection.X * dashSpeed;
+			velocity.Z = dashDirection.Z * dashSpeed;
+		}
+		else{
+			float yVelocity = velocity.Y;
+			velocity.Y = 0.0f;
+			velocity = velocity.MoveToward(moveDirection * Speed, Acceleration * (float)delta);
+			velocity.Y = yVelocity;
+		}
 
 		// Add the gravity.
 		if (!IsOnFloor())

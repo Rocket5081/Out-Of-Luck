@@ -2,7 +2,7 @@ using Godot;
 
 public partial class Projectile : CharacterBody3D
 {
-	[Export] public float Speed = 35.0f;
+	[Export] public float Speed = 50.0f;
 	[Export] public float Damage = 5.0f;
 
 	public override void _PhysicsProcess(double delta)
