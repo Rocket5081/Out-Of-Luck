@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Out Of Luck"
+run/main_scene="uid://bsjri2if5ghtq"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+SceneLoader="*uid://yxp47bx536hq"
 
 [display]
 

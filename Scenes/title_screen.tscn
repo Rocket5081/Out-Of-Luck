@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://bsjri2if5ghtq"]
+
+[ext_resource type="Script" uid="uid://8umgsaw2bh5f" path="res://Scripts/TitleScreen.cs" id="1_4gxqj"]
+[ext_resource type="Texture2D" uid="uid://tpiw05emooow" path="res://Assets/clover.png" id="2_twnyg"]
+[ext_resource type="FontFile" uid="uid://ccgpx0e0dv5d8" path="res://Assets/Citadel of Blackrose.ttf" id="3_55kwv"]
+
+[sub_resource type="Curve" id="Curve_12m1t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.11607146), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rylvo"]
+curve = SubResource("Curve_12m1t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lxyyf"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+angular_velocity_min = -45.000015
+angular_velocity_max = 44.999985
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(0, 98, 0)
+scale_min = 0.099999994
+scale_max = 0.099999994
+scale_curve = SubResource("CurveTexture_rylvo")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vd4x"]
+content_margin_left = 4.0
+content_margin_top = 10.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Title Screen" type="Control" unique_id=1783922795]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4gxqj")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=272027567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1355221567]
+texture_filter = 1
+position = Vector2(570, -70)
+texture = ExtResource("2_twnyg")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_lxyyf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=821208989]
+custom_minimum_size = Vector2(128, 256)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36100003
+anchor_top = 0.349
+anchor_right = 0.64000005
+anchor_bottom = 0.9850001
+offset_left = 0.1279602
+offset_top = -0.15200806
+offset_right = -0.2800293
+offset_bottom = -0.2800293
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 35
+alignment = 1
+
+[node name="StartBt" type="Button" parent="VBoxContainer" unique_id=1113061177]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42284468, 0.92989177, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.15686275, 0.54901963, 0, 1)
+theme_override_fonts/font = ExtResource("3_55kwv")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_6vd4x")
+text = "Start "
+
+[node name="ControlsBt" type="Button" parent="VBoxContainer" unique_id=1242891683]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42284468, 0.92989177, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.15686275, 0.54901963, 0, 1)
+theme_override_fonts/font = ExtResource("3_55kwv")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_6vd4x")
+text = "Controls"
+
+[node name="CreditBt" type="Button" parent="VBoxContainer" unique_id=875455261]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42284468, 0.92989177, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.15686275, 0.54901963, 0, 1)
+theme_override_fonts/font = ExtResource("3_55kwv")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_6vd4x")
+text = "Credits"
+
+[node name="ExitBt" type="Button" parent="VBoxContainer" unique_id=1707699384]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42284468, 0.92989177, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.15686275, 0.54901963, 0, 1)
+theme_override_fonts/font = ExtResource("3_55kwv")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_6vd4x")
+text = "Exit"
+
+[node name="Label" type="Label" parent="." unique_id=2085916437]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16820142
+anchor_top = 0.111012354
+anchor_right = 0.8336667
+anchor_bottom = 0.3097778
+offset_left = 0.23196411
+offset_top = 9.548996
+offset_right = -0.3840332
+offset_bottom = 9.748993
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.9372549, 0, 1)
+theme_override_fonts/font = ExtResource("3_55kwv")
+theme_override_font_sizes/font_size = 128
+text = "Out Of Luck"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="." unique_id=1524215085]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16820142
+anchor_top = 0.111012354
+anchor_right = 0.8336667
+anchor_bottom = 0.3097778
+offset_left = 0.8709717
+offset_top = 5.1939926
+offset_right = 0.25500488
+offset_bottom = 5.393997
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.9098039, 0, 1)
+theme_override_fonts/font = ExtResource("3_55kwv")
+theme_override_font_sizes/font_size = 128
+text = "Out Of Luck"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="VBoxContainer/StartBt" to="." method="onStartButtonPressed"]
+[connection signal="pressed" from="VBoxContainer/ExitBt" to="." method="onExitButtonPressed"]

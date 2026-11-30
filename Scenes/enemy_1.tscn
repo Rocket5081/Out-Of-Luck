@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://tlosnw0ma3l6"]
 
 [ext_resource type="Script" uid="uid://0uv8e6hbblq7" path="res://Scripts/Enemy.cs" id="1_jwqgc"]
+[ext_resource type="PackedScene" uid="uid://bxai2qov7cpqs" path="res://Assets/Characters/LadyBug.glb" id="2_0a874"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lxyyf"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_lxyyf"]
+size = Vector3(3.58, 2, 3)
 
 [node name="Enemy1" type="CharacterBody3D" unique_id=1831599995]
 script = ExtResource("1_jwqgc")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=855546884]
-shape = SubResource("BoxShape3D_lxyyf")
+[node name="LadyBug2" parent="." unique_id=1495409188 instance=ExtResource("2_0a874")]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=542715921]
-mesh = SubResource("BoxMesh_lxyyf")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=855546884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2425766, 0.56601524, 0)
+shape = SubResource("BoxShape3D_lxyyf")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=758818222]
 path_postprocessing = 1
