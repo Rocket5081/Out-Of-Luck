@@ -8,7 +8,7 @@ public partial class AxeHead : Projectile
 	[Export] public float ReturnSpeed = 45.0f;
 	[Export] public float ReturnAcceleration = 40.0f;
 	[Export] public float CatchDistance = 0.75f;
-	[Export] public float MaxOutboundTime = 10.0f;
+	[Export] public float MaxOutboundTime = 5.0f;
 
 	public Marker3D ReturnTarget;
 
@@ -16,7 +16,10 @@ public partial class AxeHead : Projectile
 	private float _outboundTimer = 0f;
 	private float _currentReturnSpeed = 0f;
 
+	public float RotationSpeed = 40.0f;
+
     [Export] public GpuParticles3D particles;
+	[Export] public MeshInstance3D mesh;
 
 	public override void _Ready()
 	{
@@ -27,6 +30,7 @@ public partial class AxeHead : Projectile
 	{
 		float dt = (float)delta;
 
+		mesh.RotateY(RotationSpeed * dt);
 		if (!_returning)
 		{
 			_outboundTimer += dt;

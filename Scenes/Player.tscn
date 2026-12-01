@@ -21,12 +21,62 @@ albedo_color = Color(0, 0.4627451, 1, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rylvo"]
 material = SubResource("StandardMaterial3D_lc1oi")
 
+[sub_resource type="Curve" id="Curve_dewec"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.0026267, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_56hv8"]
+curve = SubResource("Curve_dewec")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lxyyf"]
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.8, 0.2)
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+use_rotation_3d = true
+rotation_3d_min = Vector3(90, 0, 0)
+rotation_3d_max = Vector3(90, 0, 0)
+gravity = Vector3(0, 0, 30)
+scale_curve = SubResource("CurveTexture_56hv8")
+sub_emitter_mode = 1
+sub_emitter_frequency = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yvmvm"]
+albedo_color = Color(0.9764706, 0.84313726, 0, 1)
+metallic = 1.0
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.9980051, 0.9133136, 7.70092e-07, 1)
+emission_energy_multiplier = 10.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_nn08x"]
+material = SubResource("StandardMaterial3D_yvmvm")
+size = Vector3(0.06, 0.8, 0.04)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dewec"]
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.8, 0.2)
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+use_rotation_3d = true
+rotation_3d_min = Vector3(90, 0, 0)
+rotation_3d_max = Vector3(90, 0, 0)
+gravity = Vector3(0, 5, 9.8)
+scale_curve = SubResource("CurveTexture_56hv8")
+
+[sub_resource type="SphereMesh" id="SphereMesh_nn08x"]
+material = SubResource("StandardMaterial3D_yvmvm")
+radius = 0.06
+height = 0.12
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_lxyyf"]
 top_radius = 0.1
 bottom_radius = 0.1
 
-[node name="Player" type="CharacterBody3D" unique_id=1361991306 node_paths=PackedStringArray("cameraPivot", "camera", "mesh", "AxeSocket", "AttachedHead") groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1361991306 node_paths=PackedStringArray("DashEffect1", "DashEffect2", "cameraPivot", "camera", "mesh", "AxeSocket", "AttachedHead") groups=["Player"]]
 script = ExtResource("1_rpqav")
+DashEffect1 = NodePath("Mesh/MeshInstance3D/GPUParticles3D")
+DashEffect2 = NodePath("Mesh/MeshInstance3D/GPUParticles3D2")
 cameraPivot = NodePath("CameraPivot")
 camera = NodePath("CameraPivot/SpringArm3D/Camera3D")
 mesh = NodePath("Mesh")
@@ -43,7 +93,25 @@ shape = SubResource("CapsuleShape3D_lxyyf")
 material_overlay = SubResource("StandardMaterial3D_tryb0")
 mesh = SubResource("CapsuleMesh_rylvo")
 
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Mesh/MeshInstance3D" unique_id=1070003354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5880923)
+emitting = false
+amount = 6
+lifetime = 0.5
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_lxyyf")
+draw_pass_1 = SubResource("BoxMesh_nn08x")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="Mesh/MeshInstance3D" unique_id=1744885171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5880923)
+emitting = false
+amount = 6
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_dewec")
+draw_pass_1 = SubResource("SphereMesh_nn08x")
+
 [node name="SpotLight3D" type="SpotLight3D" parent="Mesh" unique_id=429399461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 light_color = Color(1, 0.67058825, 0, 1)
 light_energy = 15.0
 shadow_enabled = true

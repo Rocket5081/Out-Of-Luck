@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://m3h2hygsee74"]
 
 [ext_resource type="Script" uid="uid://b4qspe6kgxfja" path="res://Scripts/CombatRoom.cs" id="1_0a0ws"]
+[ext_resource type="PackedScene" uid="uid://tlosnw0ma3l6" path="res://Scenes/enemy_1.tscn" id="2_0s5q2"]
 [ext_resource type="PackedScene" uid="uid://b65k5d1u43bt5" path="res://Assets/Floors/SouthWestFloor.glb" id="2_nevci"]
 [ext_resource type="Material" uid="uid://cs3h31u3gecqf" path="res://Assets/Floors/BasicFloor.tres" id="3_0s5q2"]
 [ext_resource type="PackedScene" uid="uid://bnifhqec427ng" path="res://Scenes/Rooms/Walls/wall.tscn" id="4_6s4e0"]
@@ -22,6 +23,7 @@ size = Vector3(100, 20, 100)
 [node name="SouthWestCombat" type="Node3D" unique_id=915644427 node_paths=PackedStringArray("EnemyTrigger")]
 script = ExtResource("1_0a0ws")
 EnemyTrigger = NodePath("EnemyTrigger")
+Enemy = ExtResource("2_0s5q2")
 Type = 1
 
 [node name="Exits" type="Node3D" parent="." unique_id=1071887619]

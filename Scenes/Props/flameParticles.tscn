@@ -105,6 +105,7 @@ color = Color(2.7356017, 1.3871092, 0, 1)
 
 [node name="Fire" type="GPUParticles3D" parent="." unique_id=2090549886]
 material_override = SubResource("StandardMaterial3D_yvmvm")
+cast_shadow = 0
 amount = 50
 process_material = SubResource("ParticleProcessMaterial_lxyyf")
 draw_pass_1 = SubResource("QuadMesh_rylvo")
@@ -115,14 +116,8 @@ amount = 20
 process_material = SubResource("ParticleProcessMaterial_02gog")
 draw_pass_1 = SubResource("QuadMesh_kme02")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1748151700]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1178312, 0, 0)
-light_color = Color(0.92667913, 0.41216648, 0, 1)
-light_energy = 16.0
-shadow_enabled = true
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=545950557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1178312, 0, 0)
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=545950557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2797956, 0.27638102, 0.04656267)
 light_color = Color(0.92667913, 0.41216648, 0, 1)
 light_energy = 16.0
 shadow_enabled = true

@@ -2,18 +2,38 @@
 
 [ext_resource type="Script" uid="uid://0uv8e6hbblq7" path="res://Scripts/Enemy.cs" id="1_jwqgc"]
 [ext_resource type="PackedScene" uid="uid://bxai2qov7cpqs" path="res://Assets/Characters/LadyBug.glb" id="2_0a874"]
+[ext_resource type="PackedScene" uid="uid://bujtf3i2gferu" path="res://Scenes/enemy_bullet.tscn" id="2_lssre"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lssre"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.9098039, 0, 0, 1)
+grow = true
+grow_amount = 0.05
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lxyyf"]
-size = Vector3(3.58, 2, 3)
+size = Vector3(3.58, 2, 3.5)
 
-[node name="Enemy1" type="CharacterBody3D" unique_id=1831599995]
+[node name="Enemy1" type="CharacterBody3D" unique_id=1831599995 node_paths=PackedStringArray("Muzzle", "Agent") groups=["Enemy"]]
 script = ExtResource("1_jwqgc")
+ProjectileScene = ExtResource("2_lssre")
+Muzzle = NodePath("LadyBug2/Marker3D")
+Agent = NodePath("NavigationAgent3D")
 
 [node name="LadyBug2" parent="." unique_id=1495409188 instance=ExtResource("2_0a874")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=855546884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2425766, 0.56601524, 0)
+[node name="Ladybug" parent="LadyBug2/LadyBug/Skeleton3D" parent_id_path=PackedInt32Array(1495409188, 15507553) index="0" unique_id=1445876515]
+material_overlay = SubResource("StandardMaterial3D_lssre")
+
+[node name="Marker3D" type="Marker3D" parent="LadyBug2" unique_id=728599537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.262, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=606749650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.20214891)
 shape = SubResource("BoxShape3D_lxyyf")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=758818222]
 path_postprocessing = 1
+
+[editable path="LadyBug2"]

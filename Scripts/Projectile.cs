@@ -4,9 +4,20 @@ public partial class Projectile : CharacterBody3D
 {
 	[Export] public float Speed = 50.0f;
 	[Export] public float Damage = 5.0f;
+	[Export] public float Lifetime = 6.5f;
+
+	private float age = 0f;
 
 	public override void _PhysicsProcess(double delta)
 	{
+
+		age += (float)delta;
+		if (age >= Lifetime)
+		{
+			QueueFree();
+			return;
+		}
+
 		Velocity = -GlobalTransform.Basis.Z * Speed;
 		MoveAndSlide();
 	}

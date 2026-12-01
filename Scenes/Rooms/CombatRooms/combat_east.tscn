@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b4qspe6kgxfja" path="res://Scripts/CombatRoom.cs" id="1_0pryf"]
 [ext_resource type="PackedScene" uid="uid://bkwrco0bvx8p7" path="res://Assets/Floors/EastDoorFloor.glb" id="1_djwiu"]
 [ext_resource type="PackedScene" uid="uid://bnifhqec427ng" path="res://Scenes/Rooms/Walls/wall.tscn" id="2_7fn3v"]
+[ext_resource type="PackedScene" uid="uid://tlosnw0ma3l6" path="res://Scenes/enemy_1.tscn" id="2_yqk13"]
 [ext_resource type="PackedScene" uid="uid://dr45g8pl8rcd" path="res://Scenes/Rooms/Walls/HalfWall.tscn" id="3_kmaqp"]
 [ext_resource type="PackedScene" uid="uid://cdh3t1ru63lh5" path="res://Scenes/Props/small_coin_pile.tscn" id="5_ucm7f"]
 [ext_resource type="PackedScene" uid="uid://djiff2gtau03y" path="res://Scenes/Props/large_coin_pile.tscn" id="6_8rlhb"]
@@ -21,6 +22,7 @@ size = Vector3(100, 20, 100)
 [node name="CombatEast" type="Node3D" unique_id=1762984895 node_paths=PackedStringArray("EnemyTrigger")]
 script = ExtResource("1_0pryf")
 EnemyTrigger = NodePath("EnemyTrigger")
+Enemy = ExtResource("2_yqk13")
 Type = 1
 BoundsSize = Vector3(150, 20, 100)
 BoundsOffset = Vector3(0, 10, 0)

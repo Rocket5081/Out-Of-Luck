@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://cy1ur0jw6t0mq" path="res://Scripts/AxeHead.cs" id="1_3gs11"]
 [ext_resource type="PackedScene" uid="uid://d3sj805w2sur3" path="res://Assets/Props/Clover.glb" id="1_hpnvb"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gs11"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 1, 0, 1)
+grow = true
+grow_amount = 0.04
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_lxyyf"]
 height = 0.15
 radius = 0.95
@@ -35,16 +42,24 @@ emission_energy_multiplier = 10.0
 material = SubResource("StandardMaterial3D_8sekm")
 size = Vector2(0.08, 1)
 
-[node name="AxeHead" type="CharacterBody3D" unique_id=1931770867 node_paths=PackedStringArray("particles") groups=["Player Bullets"]]
+[node name="AxeHead" type="CharacterBody3D" unique_id=1931770867 node_paths=PackedStringArray("particles", "mesh") groups=["Player Bullets"]]
 script = ExtResource("1_3gs11")
 particles = NodePath("GPUParticles3D")
+mesh = NodePath("Clover2/Clover")
+Damage = 100.0
+Lifetime = 500.0
 
 [node name="Clover2" parent="." unique_id=1040167803 instance=ExtResource("1_hpnvb")]
 
+[node name="Clover" parent="Clover2" index="0" unique_id=453978516]
+material_overlay = SubResource("StandardMaterial3D_3gs11")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2079442774]
+visible = false
 shape = SubResource("CylinderShape3D_lxyyf")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1507440863]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1353187903]
 shape = SubResource("CylinderShape3D_hpnvb")
@@ -56,3 +71,5 @@ process_material = SubResource("ParticleProcessMaterial_lxyyf")
 draw_pass_1 = SubResource("PlaneMesh_rylvo")
 
 [connection signal="body_entered" from="Area3D" to="." method="OnBodyEntered"]
+
+[editable path="Clover2"]

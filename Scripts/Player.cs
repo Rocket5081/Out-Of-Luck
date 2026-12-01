@@ -17,6 +17,9 @@ public partial class Player : CharacterBody3D, IDamageable
 	private float dashTimer, cooldownTimer;
 	private Vector3 dashDirection;
 
+	[Export] public GpuParticles3D DashEffect1;
+	[Export] public GpuParticles3D DashEffect2;
+
 	[Export (PropertyHint.Range, "0,1")] public float MouseSensitivity {get; set;} = 0.25f;
 	public float TiltUpperLimit {get; set;} = Mathf.Pi / 3.0f;
 	public float TiltLowerLimit {get; set;} = -Mathf.Pi / 8.0f;
@@ -32,6 +35,8 @@ public partial class Player : CharacterBody3D, IDamageable
 	[Export] public PackedScene Projectile;
 	[Export] public Marker3D AxeSocket;
 	[Export] public Node3D AttachedHead;     
+
+	
 
 	private bool headAttached = true;
 
@@ -91,6 +96,8 @@ public partial class Player : CharacterBody3D, IDamageable
 			dashDirection = moveDirection.Length() > 0.2f ? moveDirection : _lastMovementDirection;
 			dashTimer = dashDuration;
 			cooldownTimer = dashCooldown;
+			DashEffect1.Emitting = true;
+			DashEffect2.Emitting = true;
 		}
 
 		Vector3 velocity = Velocity;
@@ -137,6 +144,7 @@ public partial class Player : CharacterBody3D, IDamageable
 			GD.Print("Your dead gang");
 		}
 		Health -= damage;
+		GD.Print("Player Health: ", Health);
 	}
 
 	private void ThrowAxeHead()

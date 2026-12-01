@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://bujtf3i2gferu"]
+
+[ext_resource type="Script" uid="uid://drhxn7xavfd7v" path="res://Scripts/Projectile.cs" id="1_tcvu8"]
+[ext_resource type="PackedScene" uid="uid://l6ksy0ir2f0b" path="res://Scenes/Props/flameParticles.tscn" id="2_54jiv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lxyyf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rylvo"]
+albedo_color = Color(0.3426926, 0.7022661, 0, 1)
+metallic = 0.55
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.3670531, 0.6096968, 3.85046e-07, 1)
+emission_energy_multiplier = 15.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_lxyyf"]
+material = SubResource("StandardMaterial3D_rylvo")
+
+[sub_resource type="Curve" id="Curve_manxk"]
+_data = [Vector2(0.58108103, 0.9863946), 0.0, 0.0, 0, 0, Vector2(0.98648643, 0.054421782), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_myjrc"]
+curve = SubResource("Curve_manxk")
+
+[sub_resource type="Gradient" id="Gradient_8y65n"]
+offsets = PackedFloat32Array(0.16539924, 0.375817, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.92593634, 0.49679768, 0.5046481, 1, 0.12298488, 0.12298488, 0.12298488, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_56hv8"]
+gradient = SubResource("Gradient_8y65n")
+
+[sub_resource type="Curve" id="Curve_ok6fm"]
+_data = [Vector2(0.00675676, 0.80272114), 0.0, 0.0, 0, 0, Vector2(1, 0.31292522), -1.118669, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8sekm"]
+curve = SubResource("Curve_ok6fm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b6yqb"]
+lifetime_randomness = 0.22
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 3.913
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 0.49997765
+gravity = Vector3(0, 1, -7.5)
+radial_accel_min = 7.9999976
+radial_accel_max = 7.9999976
+scale_min = 0.9
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_8sekm")
+color = Color(0, 1.3480258, 0.54237217, 1)
+color_ramp = SubResource("GradientTexture1D_56hv8")
+alpha_curve = SubResource("CurveTexture_myjrc")
+
+[sub_resource type="Curve" id="Curve_1q2nn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.125, 0.6666667), 0.0, 0.0, 0, 0, Vector2(0.2533784, 0.84353745), -2.255239, -2.255239, 0, 0, Vector2(0.33445942, 0.12925172), 0.0, 0.0, 0, 0, Vector2(0.41554052, 0.76190484), 0.0, 0.0, 0, 0, Vector2(0.49999994, 0.38095242), 0.0, 0.0, 0, 0, Vector2(0.56418914, 0.7414966), -1.7115645, -1.7115645, 0, 0, Vector2(0.67567563, 0.9047619), 0.0, 0.0, 0, 0, Vector2(0.7398648, 0.5986395), 0.0, 0.0, 0, 0, Vector2(0.81081074, 0.8503401), 0.0, 0.0, 0, 0, Vector2(0.9087837, 0.70748305), 0.0, 0.0, 0, 0, Vector2(1, 0.21768713), 0.0, 0.0, 0, 0]
+point_count = 12
+
+[sub_resource type="CurveTexture" id="CurveTexture_62gx8"]
+curve = SubResource("Curve_1q2nn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_72t2l"]
+lifetime_randomness = 0.1
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.8
+emission_ring_radius = 0.6
+emission_ring_inner_radius = 0.4
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 24.876
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+gravity = Vector3(0, 1, -7)
+scale_min = 0.04
+scale_max = 0.089999996
+scale_curve = SubResource("CurveTexture_62gx8")
+color = Color(1.2279563, 2.147131, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_54jiv"]
+radius = 0.6
+
+[node name="EnemyBullet" type="CharacterBody3D" unique_id=857456287 groups=["Enemy Bulllets"]]
+script = ExtResource("1_tcvu8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1823562548]
+shape = SubResource("SphereShape3D_lxyyf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=60011078]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lxyyf")
+
+[node name="FlameVFX" parent="." unique_id=2079534160 instance=ExtResource("2_54jiv")]
+
+[node name="Fire" parent="FlameVFX" index="0" unique_id=2090549886]
+process_material = SubResource("ParticleProcessMaterial_b6yqb")
+
+[node name="Sparks" parent="FlameVFX" index="1" unique_id=1987769272]
+process_material = SubResource("ParticleProcessMaterial_72t2l")
+
+[node name="OmniLight3D" parent="FlameVFX" index="2" unique_id=545950557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022449493, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1193201583]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1471262579]
+shape = SubResource("SphereShape3D_54jiv")
+
+[connection signal="body_entered" from="Area3D" to="." method="OnBodyEntered"]
+
+[editable path="FlameVFX"]

@@ -23,7 +23,7 @@ material_overlay = SubResource("StandardMaterial3D_kdxm8")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="SmallCoinPile2/StaticBody3D" unique_id=1364575080]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.17729415, -0.23757327, -5.5030494)
-visible = false
 shape = SubResource("ConvexPolygonShape3D_kdxm8")
+disabled = true
 
 [editable path="SmallCoinPile2"]
