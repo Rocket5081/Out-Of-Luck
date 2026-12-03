@@ -4,7 +4,7 @@ using System.Linq;
 
 public partial class CombatRoom : Room
 {
-    [Export] public Area3D EnemyTrigger;   // needs a CollisionShape3D child with a BoxShape3D covering the room floor (don't rotate it)
+    [Export] public Area3D EnemyTrigger;
     [Export] public PackedScene Enemy;
 
     //Enemy Spawn formula
@@ -20,7 +20,7 @@ public partial class CombatRoom : Room
     [Export] public float EdgeMargin = 3f;               // stay away from the trigger's edges / walls
     [Export] public float NavSnapTolerance = 1.5f;       // max horizontal distance a point may move when snapped to the navmesh
     [Export] public int AttemptsPerEnemy = 40;
-    [Export(PropertyHint.Layers3DPhysics)] public uint ObstacleMask = 1;   // layers of walls/props (not the floor-only or player layers)
+    [Export(PropertyHint.Layers3DPhysics)] public uint ObstacleMask = 1;   // layers of walls/props
 
     [Signal] public delegate void ClearedEventHandler();
 

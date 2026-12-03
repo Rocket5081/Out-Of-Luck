@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://b1xfsoddwyue8"]
+
+[ext_resource type="Script" uid="uid://b3r5g6irq8ydx" path="res://Scripts/HealthPickup.cs" id="1_lj2jr"]
+[ext_resource type="Texture2D" uid="uid://cub0cx2nbyh7k" path="res://Assets/Health.png" id="2_18ac6"]
+[ext_resource type="FontFile" uid="uid://ccgpx0e0dv5d8" path="res://Assets/Citadel of Blackrose.ttf" id="3_18ac6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lxyyf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8sekm"]
+albedo_color = Color(0.2729911, 0.7116654, 0, 1)
+roughness = 0.44
+emission_enabled = true
+emission = Color(0.15088764, 0.6451379, 0, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_lxyyf"]
+material = SubResource("StandardMaterial3D_8sekm")
+
+[sub_resource type="Curve" id="Curve_v1ck8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_56hv8"]
+curve = SubResource("Curve_v1ck8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lxyyf"]
+emission_shape = 1
+emission_sphere_radius = 0.6
+gravity = Vector3(0, 2, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 1.9999977
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_56hv8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yvmvm"]
+transparency = 1
+albedo_texture = ExtResource("2_18ac6")
+emission_enabled = true
+emission = Color(0.20819855, 0.402831, 0, 1)
+emission_energy_multiplier = 15.0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_rylvo"]
+material = SubResource("StandardMaterial3D_yvmvm")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="Curve" id="Curve_05pcg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.47311828, 0.8928572), -0.31632635, -0.31632635, 0, 0, Vector2(1, 0), -3.0592103, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_egrug"]
+curve = SubResource("Curve_05pcg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aanuj"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 0, 0)
+rotation_3d_max = Vector3(360, 90, 180)
+direction = Vector3(0, 1, 0)
+spread = 55.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+gravity = Vector3(0, -1.5, 0)
+damping_min = 4.0
+damping_max = 8.0
+scale_min = 0.5
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_egrug")
+color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_igb8v"]
+albedo_color = Color(4.9093364e-06, 0.7104896, 0.27742618, 1)
+emission_enabled = true
+emission = Color(0.3529412, 1, 0, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_pdyhf"]
+material = SubResource("StandardMaterial3D_igb8v")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="HealthPickup" type="Area3D" unique_id=2070639313 node_paths=PackedStringArray("Label", "spawnPoof")]
+script = ExtResource("1_lj2jr")
+Label = NodePath("Label3D")
+spawnPoof = NodePath("SpawnIn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1184443777]
+shape = SubResource("SphereShape3D_lxyyf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2145287457]
+mesh = SubResource("SphereMesh_lxyyf")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=604615830]
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_lxyyf")
+draw_pass_1 = SubResource("QuadMesh_rylvo")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=511351551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66489625, 0)
+billboard = 1
+modulate = Color(0.2325956, 0.6649031, 0, 1)
+outline_modulate = Color(0.79389566, 0.6512007, 7.70092e-07, 1)
+font = ExtResource("3_18ac6")
+font_size = 50
+outline_size = 6
+
+[node name="SpawnIn" type="GPUParticles3D" parent="." unique_id=958021544]
+emitting = false
+amount = 45
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_aanuj")
+draw_pass_1 = SubResource("BoxMesh_pdyhf")

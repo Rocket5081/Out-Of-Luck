@@ -7,7 +7,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lssre"]
 cull_mode = 1
 shading_mode = 0
-albedo_color = Color(0.9098039, 0, 0, 1)
+albedo_color = Color(0.41289753, 5.655363e-07, 1.6845763e-07, 1)
 grow = true
 grow_amount = 0.05
 

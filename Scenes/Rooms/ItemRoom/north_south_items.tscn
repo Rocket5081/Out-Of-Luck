@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://rcuum112ip0i"]
 
-[ext_resource type="Script" uid="uid://b4c65ccm0ndq8" path="res://Scripts/Room.cs" id="1_mv1m7"]
+[ext_resource type="Script" uid="uid://dv8bw8n6sxrfo" path="res://Scripts/ItemRoom.cs" id="1_f2w7q"]
 [ext_resource type="PackedScene" uid="uid://bw20xqp4a7262" path="res://Assets/Floors/NorthSouthFloor.glb" id="1_pytcj"]
+[ext_resource type="PackedScene" uid="uid://d1dtmq6uegq1y" path="res://Scenes/Rooms/Items/damage_pickup.tscn" id="2_gl1iw"]
 [ext_resource type="PackedScene" uid="uid://bnifhqec427ng" path="res://Scenes/Rooms/Walls/wall.tscn" id="2_mv1m7"]
+[ext_resource type="PackedScene" uid="uid://b1xfsoddwyue8" path="res://Scenes/Rooms/Items/health_pickup.tscn" id="3_6tj4i"]
 [ext_resource type="PackedScene" uid="uid://dr45g8pl8rcd" path="res://Scenes/Rooms/Walls/HalfWall.tscn" id="3_inrwc"]
 [ext_resource type="PackedScene" uid="uid://cdh3t1ru63lh5" path="res://Scenes/Props/small_coin_pile.tscn" id="5_ipfy1"]
 [ext_resource type="PackedScene" uid="uid://djiff2gtau03y" path="res://Scenes/Props/large_coin_pile.tscn" id="6_yibbj"]
@@ -11,8 +13,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hphtu"]
 size = Vector3(100, 0.5, 200)
 
-[node name="NorthSouthItems" type="Node3D" unique_id=1889624632]
-script = ExtResource("1_mv1m7")
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ns46"]
+size = Vector3(100, 20, 100)
+
+[node name="NorthSouthItems" type="Node3D" unique_id=1889624632 node_paths=PackedStringArray("itemSpawn")]
+script = ExtResource("1_f2w7q")
+items = Array[PackedScene]([ExtResource("2_gl1iw"), ExtResource("3_6tj4i")])
+itemSpawn = NodePath("Props/Cauldron/ItemSpawn")
 Type = 2
 BoundsSize = Vector3(100, 20, 200)
 BoundsOffset = Vector3(0, 10, 0)
@@ -65,62 +72,72 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
 [node name="Exit_S" type="Marker3D" parent="Exits" unique_id=2110020457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 
-[node name="Props" type="Node3D" parent="." unique_id=1011512391]
-transform = Transform3D(-0.01984188, 0, 0.9998032, 0, 1, 0, -0.9998032, 0, -0.01984188, 0.36187935, 0, 3.2440963)
+[node name="Props" type="Node3D" parent="." unique_id=654534136]
+transform = Transform3D(0.27984896, 0, -0.9600441, 0, 1, 0, 0.9600441, 0, 0.27984896, 0, 0, 0)
 
-[node name="SmallCoinPile" parent="Props" unique_id=674606645 instance=ExtResource("5_ipfy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.557976, 0.28906202, 24.283503)
+[node name="SmallCoinPile6" parent="Props" unique_id=674606645 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 24.30724, 0.28906202, 30.721851)
 
-[node name="SmallCoinPile2" parent="Props" unique_id=1843186704 instance=ExtResource("5_ipfy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.897358, 0.28906202, -10.081003)
+[node name="SmallCoinPile7" parent="Props" unique_id=1671223206 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 3.4767332, 0.28906202, -20.614048)
 
-[node name="SmallCoinPile3" parent="Props" unique_id=2038723441 instance=ExtResource("5_ipfy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.552388, 0.28906202, 37.155716)
+[node name="SmallCoinPile8" parent="Props" unique_id=358771 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 45.651184, 0.28906202, 3.496766)
 
-[node name="SmallCoinPile4" parent="Props" unique_id=652241763 instance=ExtResource("5_ipfy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.276605, 0.28906584, -40.079712)
+[node name="SmallCoinPile9" parent="Props" unique_id=64228834 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, -34.60704, 0.28906584, 2.8393068)
 
-[node name="SmallCoinPile5" parent="Props" unique_id=819475831 instance=ExtResource("5_ipfy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.503613, 0.28906584, -17.49469)
+[node name="SmallCoinPile10" parent="Props" unique_id=57316500 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, -17.185692, 0.28906584, 23.778297)
 
-[node name="SmallCoinPile6" parent="Props" unique_id=2114651663 instance=ExtResource("5_ipfy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.418634, 0.28906584, 7.921112)
+[node name="SmallCoinPile11" parent="Props" unique_id=679672667 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 12.555506, 0.28906584, 12.568464)
 
-[node name="SmallCoinPile7" parent="Props" unique_id=1002674607 instance=ExtResource("5_ipfy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.098921, 0.28906584, -56.53047)
+[node name="SmallCoinPile12" parent="Props" unique_id=1345557049 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, -29.868515, 0.28906584, 26.177803)
+
+[node name="SmallCoinPile14" parent="Props" unique_id=1448198157 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 43.893593, 0.28906584, -24.68307)
 
 [node name="LargeCoinPile" parent="Props" unique_id=1823041006 instance=ExtResource("6_yibbj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.458183, 0.346982, 26.715265)
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 30.307802, 0.346982, 18.826)
 
-[node name="LargeCoinPile2" parent="Props" unique_id=1917998964 instance=ExtResource("6_yibbj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.294659, 0.346982, -28.281546)
+[node name="LargeCoinPile3" parent="Props" unique_id=1157605315 instance=ExtResource("6_yibbj")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 25.81085, 0.346982, -31.12032)
+
+[node name="LargeCoinPile2" parent="Props" unique_id=985832104 instance=ExtResource("6_yibbj")]
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, -13.045857, 0.346982, -28.96901)
 
 [node name="Cauldron" parent="Props" unique_id=929917558 instance=ExtResource("7_jqhey")]
-transform = Transform3D(-0.008357657, 0, 0.9999651, 0, 1, 0, -0.9999651, 0, -0.008357657, -31.310665, 1.4659579, -0.17663208)
+transform = Transform3D(0.27984893, 0, 0.96004397, 0, 1, 0, -0.96004397, 0, 0.27984893, 0.090785906, 1.466, 0.13642249)
 
-[node name="Cauldron6" parent="Props" unique_id=843445090 instance=ExtResource("7_jqhey")]
-transform = Transform3D(-0.008357657, 0, 0.9999651, 0, 1, 0, -0.9999651, 0, -0.008357657, -31.33453, 1.4659579, -3.031395)
+[node name="ItemSpawn" type="Marker3D" parent="Props/Cauldron" unique_id=906459446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9293028, 0)
 
-[node name="Cauldron7" parent="Props" unique_id=468789688 instance=ExtResource("7_jqhey")]
-transform = Transform3D(-0.008357657, 0, 0.9999651, 0, 1, 0, -0.9999651, 0, -0.008357657, -31.359337, 1.4659579, -5.9994307)
+[node name="SpotLight3D" type="SpotLight3D" parent="Props/Cauldron" unique_id=180403390]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 7.788156, 0)
+light_color = Color(1, 1, 0, 1)
+light_energy = 20.0
+light_specular = 7.548
+shadow_enabled = true
+spot_range = 20.0
 
-[node name="Cauldron8" parent="Props" unique_id=745529734 instance=ExtResource("7_jqhey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.450743, 1.4659617, 22.990631)
+[node name="SmallCoinPile2" parent="Props" unique_id=1709002995 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.897358, 0.28906202, -10.081003)
 
-[node name="Cauldron9" parent="Props" unique_id=1769791659 instance=ExtResource("7_jqhey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.918669, 1.4659617, 19.137531)
+[node name="SmallCoinPile3" parent="Props" unique_id=1242071126 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.552388, 0.28906202, 37.155716)
 
-[node name="Cauldron10" parent="Props" unique_id=1893399167 instance=ExtResource("7_jqhey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.423395, 1.4659617, 38.90589)
+[node name="SmallCoinPile4" parent="Props" unique_id=1591486238 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.276605, 0.28906584, -40.079712)
 
-[node name="Cauldron5" parent="Props" unique_id=90459339 instance=ExtResource("7_jqhey")]
-transform = Transform3D(-0.008357657, 0, 0.9999651, 0, 1, 0, -0.9999651, 0, -0.008357657, -27.428267, 1.4659579, -0.20907256)
+[node name="SmallCoinPile5" parent="Props" unique_id=1884726782 instance=ExtResource("5_ipfy1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.503613, 0.28906584, -17.49469)
 
-[node name="Cauldron2" parent="Props" unique_id=1542899470 instance=ExtResource("7_jqhey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.833191, 1.4659617, 7.706791)
+[node name="EnemyTrigger" type="Area3D" parent="." unique_id=1097391700]
 
-[node name="Cauldron3" parent="Props" unique_id=1833970896 instance=ExtResource("7_jqhey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.289149, 1.4659617, -26.904076)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyTrigger" unique_id=1211990250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.0165, 0)
+shape = SubResource("BoxShape3D_0ns46")
 
-[node name="Cauldron4" parent="Props" unique_id=214086460 instance=ExtResource("7_jqhey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.289149, 1.4659617, -23.26924)
+[connection signal="body_entered" from="EnemyTrigger" to="." method="OnBodyEntered"]

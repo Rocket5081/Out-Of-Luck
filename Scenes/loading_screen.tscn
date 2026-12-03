@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://yxp47bx536hq"]
 
+[ext_resource type="Texture2D" uid="uid://cukq0v2dx5do1" path="res://Assets/TitleBackground.PNG" id="1_0t5xw"]
 [ext_resource type="Script" uid="uid://cor8t72kgqrem" path="res://Scripts/SceneLoader.cs" id="1_oobaa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfm0g"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.050980393, 0.6313726, 0, 0.6509804)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
 
 [node name="Loading Screen" type="Control" unique_id=467154547]
 layout_mode = 3
@@ -9,18 +22,32 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2010249353]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2903149]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0t5xw")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2010249353 node_paths=PackedStringArray("SceneRoot")]
+texture_filter = 1
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.36400002
 anchor_top = 0.48100004
 anchor_right = 0.624
-anchor_bottom = 0.523
+anchor_bottom = 0.53400004
 offset_left = -0.32803345
 offset_top = 0.3119812
 offset_right = 0.15197754
-offset_bottom = 7.0960083
+offset_bottom = -0.03201294
+theme_override_styles/fill = SubResource("StyleBoxFlat_nfm0g")
 max_value = 1.0
 script = ExtResource("1_oobaa")
+SceneRoot = NodePath("..")

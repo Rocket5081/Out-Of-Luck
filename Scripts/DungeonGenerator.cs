@@ -11,6 +11,7 @@ public partial class DungeonGenerator : Node3D
     [Export] public PackedScene FallbackLayout;   // optional hand-built dungeon, used only if generation fails completely
     [Export] public int MainPathLength = 8;       // rooms after start, incl. boss
     [Export(PropertyHint.Range, "0,1,0.05")] public float BranchChance = 0.4f;
+    [Export] public int MinItemRooms = 2;         // dungeon is rebuilt if it has fewer than this
     [Export] public int MaxItemRooms = 4;
     [Export] public int AttemptsPerLevel = 25;
     [Export] public int Seed = 0;                 // 0 = random each run
@@ -23,6 +24,9 @@ public partial class DungeonGenerator : Node3D
     {
         if (Seed == 0) rng.Randomize(); else rng.Seed = (ulong)Seed;
 
+        if (MinItemRooms > MaxItemRooms)
+            GD.PushWarning("[DungeonGen] MinItemRooms is higher than MaxItemRooms, using MaxItemRooms as the minimum");
+
         ValidatePool();
         Generate();
     }
@@ -32,13 +36,17 @@ public partial class DungeonGenerator : Node3D
         // Full settings first, then progressively simpler dungeons so we always end up with something playable.
         for (int length = MainPathLength; length >= 1; length--)
         {
-            float branch = length == MainPathLength ? BranchChance : 0f;
+            bool full = length == MainPathLength;
+            float branch = full ? BranchChance : 0f;
+
+            // The item minimum is only enforced on full-size attempts, so the fallback ladder can never fail because of it
+            int minItems = full ? Mathf.Min(MinItemRooms, MaxItemRooms) : 0;
 
             for (int attempt = 0; attempt < AttemptsPerLevel; attempt++)
             {
-                if (Build(length, branch))
+                if (Build(length, branch, minItems))
                 {
-                    GD.Print($"[DungeonGen] Built: path length {length}, attempt {attempt + 1}");
+                    GD.Print($"[DungeonGen] Built: path length {length}, {itemCount} item rooms, attempt {attempt + 1}");
                     return;
                 }
                 Clear();
@@ -50,7 +58,7 @@ public partial class DungeonGenerator : Node3D
         if (FallbackLayout != null) AddChild(FallbackLayout.Instantiate());
     }
 
-    bool Build(int length, float branchChance)
+    bool Build(int length, float branchChance, int minItems)
     {
         itemCount = 0;
 
@@ -92,7 +100,9 @@ public partial class DungeonGenerator : Node3D
             {
                 if (rng.Randf() > branchChance) continue;
 
-                bool wantItem = itemCount < MaxItemRooms && rng.Randf() < 0.5f;
+                // items are forced until the minimum is met, then random up to the maximum
+                bool wantItem = itemCount < MaxItemRooms
+                                && (itemCount < minItems || rng.Randf() < 0.5f);
                 var pool = (wantItem ? ItemRooms : CombatRooms).ToList();
                 var branch = TryPlace(room, dir, pool);
                 if (branch != null && branch.Type == RoomType.Item) itemCount++;
@@ -104,11 +114,21 @@ public partial class DungeonGenerator : Node3D
         {
             foreach (var dir in room.FreeExits())
             {
-                var pool = new List<PackedScene>();
-                if (itemCount < MaxItemRooms) pool.AddRange(ItemRooms);
-                pool.AddRange(CombatRooms);
+                Room deadEnd = null;
 
-                var deadEnd = TryPlace(room, dir, pool, deadEndOnly: true);
+                // still short of the minimum: try an item room first
+                if (itemCount < minItems)
+                    deadEnd = TryPlace(room, dir, ItemRooms.ToList(), deadEndOnly: true);
+
+                if (deadEnd == null)
+                {
+                    var pool = new List<PackedScene>();
+                    if (itemCount < MaxItemRooms) pool.AddRange(ItemRooms);
+                    pool.AddRange(CombatRooms);
+
+                    deadEnd = TryPlace(room, dir, pool, deadEndOnly: true);
+                }
+
                 if (deadEnd == null)
                 {
                     GD.Print($"[DungeonGen] No dead end fits {room.Name} Exit_{dir}");
@@ -116,6 +136,13 @@ public partial class DungeonGenerator : Node3D
                 }
                 if (deadEnd.Type == RoomType.Item) itemCount++;
             }
+        }
+
+        // 5. Not enough item rooms: throw this layout away and try again
+        if (itemCount < minItems)
+        {
+            GD.Print($"[DungeonGen] Only {itemCount} item rooms (need {minItems}), retrying");
+            return false;
         }
 
         return true;

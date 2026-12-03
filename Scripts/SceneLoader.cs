@@ -12,6 +12,7 @@ public partial class SceneLoader : Godot.ProgressBar
     bool isLoading = false;
 
     public static SceneLoader instance;
+    [Export] public Control SceneRoot;
 
     public override void _Ready(){
         instance = this;
@@ -48,6 +49,7 @@ public partial class SceneLoader : Godot.ProgressBar
         currentLoadedNode = resource.Instantiate();
         GetTree().Root.AddChild(currentLoadedNode);
         GetTree().CurrentScene = currentLoadedNode;
+        SceneRoot.Visible = false;
         this.Visible = false;
     }
 

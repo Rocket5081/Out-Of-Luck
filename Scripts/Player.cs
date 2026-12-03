@@ -5,14 +5,14 @@ public partial class Player : CharacterBody3D, IDamageable
 {
 	public const float Speed = 15.0f;
 	[Export] public float Acceleration {get; set;} = 70.0f;
-	public const float JumpVelocity = 8.5f;
+	public const float JumpVelocity = 9.8f;
 	[Export] public float rotationSpeed {get; set;} = 12.0f;
 	[Export] public float MaxHealth = 100f;
 	public float Health;
 
 	[Export] public float dashSpeed = 50.0f;
 	[Export] public float dashDuration = 0.1f;
-	[Export] public float dashCooldown = 3.5f;
+	[Export] public float dashCooldown = 2.5f;
 
 	private float dashTimer, cooldownTimer;
 	private Vector3 dashDirection;
@@ -35,6 +35,10 @@ public partial class Player : CharacterBody3D, IDamageable
 	[Export] public PackedScene Projectile;
 	[Export] public Marker3D AxeSocket;
 	[Export] public Node3D AttachedHead;     
+
+	[Export] public float BaseDamage = 25.0f;
+	public float damageMultiplier = 1.0f;
+	public float currentDamage => BaseDamage * damageMultiplier;
 
 	
 
@@ -147,6 +151,17 @@ public partial class Player : CharacterBody3D, IDamageable
 		GD.Print("Player Health: ", Health);
 	}
 
+	public void CollectHeal(float amount){
+		if(Health == MaxHealth) return;
+
+		Health = Mathf.Min(Health + amount, MaxHealth);
+
+	}
+
+	public void DmgUpgrade(float percent){
+		damageMultiplier *= (1f + percent / 100f);
+	}
+
 	private void ThrowAxeHead()
 	{
 		if (!headAttached || Projectile == null) return;
@@ -167,6 +182,7 @@ public partial class Player : CharacterBody3D, IDamageable
 		AttachedHead.Visible = false;
 
 		var head = Projectile.Instantiate<AxeHead>();
+		head.Damage = currentDamage;
 		GetTree().CurrentScene.AddChild(head);
 
 		head.AddCollisionExceptionWith(this);

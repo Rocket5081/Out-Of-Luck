@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://blud31tv7p7j" path="res://Scenes/Rooms/ItemRoom/south_east_items.tscn" id="18_smxg7"]
 [ext_resource type="PackedScene" uid="uid://c3brt4i35vmf3" path="res://Scenes/Rooms/ItemRoom/south_items.tscn" id="19_7oxt3"]
 [ext_resource type="PackedScene" uid="uid://hfw13xvliiti" path="res://Scenes/Rooms/ItemRoom/south_west_items.tscn" id="20_n28rm"]
+[ext_resource type="AudioStream" uid="uid://diobllu2fcy1p" path="res://Assets/FourLeafCleaver.wav" id="26_gnsnf"]
 
 [sub_resource type="Gradient" id="Gradient_myjrc"]
 offsets = PackedFloat32Array(0.5236486, 1)
@@ -66,3 +67,7 @@ ItemRooms = Array[PackedScene]([ExtResource("13_g6spl"), ExtResource("14_q6b2w")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2101860971]
 environment = SubResource("Environment_lxyyf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1301305485]
+stream = ExtResource("26_gnsnf")
+autoplay = true

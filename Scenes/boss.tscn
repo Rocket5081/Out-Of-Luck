@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bksm8dutx84kh"]
+
+[ext_resource type="PackedScene" uid="uid://ljpj0udwxwb4" path="res://Assets/Characters/Leprechaun.glb" id="1_0154r"]
+[ext_resource type="Script" uid="uid://b5g827ld27pum" path="res://Scripts/Boss.cs" id="1_wwfse"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwfse"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.07542922, 0.2506251, 0, 1)
+grow = true
+grow_amount = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxrok"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.07542922, 0.2506251, 0, 1)
+grow = true
+grow_amount = 0.02
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lxyyf"]
+size = Vector3(0.3, 1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukjjc"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.07542922, 0.2506251, 0, 1)
+grow = true
+grow_amount = 0.01
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rylvo"]
+height = 49.915
+radius = 12.0
+
+[node name="Boss" type="CharacterBody3D" unique_id=810946599 node_paths=PackedStringArray("Anim") groups=["Enemy"]]
+script = ExtResource("1_wwfse")
+Anim = NodePath("Leprechaun2/AnimationPlayer")
+
+[node name="Leprechaun2" parent="." unique_id=632099787 instance=ExtResource("1_0154r")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Leprechaun2/Leprechaun" parent_id_path=PackedInt32Array(632099787, 1115424661) index="0" unique_id=409718800]
+bones/2/rotation = Quaternion(0.41746733, 0.0022725712, -0.0084226355, 0.90865004)
+bones/3/rotation = Quaternion(-0.5802875, 0.015720561, -0.0063174553, 0.81423545)
+bones/4/position = Vector3(0.094716996, 0.28309968, 0.088402264)
+bones/4/rotation = Quaternion(0.39053375, 0.31262022, 0.14838958, 0.85307235)
+bones/5/position = Vector3(-0.09959978, 0.27310398, 0.079535864)
+bones/5/rotation = Quaternion(0.39128995, -0.3284081, -0.14638366, 0.8471199)
+bones/6/rotation = Quaternion(1.2875647e-07, 9.846697e-08, -0.7943396, 0.60747397)
+bones/7/rotation = Quaternion(0.11318988, -0.21219102, 0.004045276, 0.9706424)
+bones/8/rotation = Quaternion(0.64732265, 0.31397185, -0.06255903, 0.6917235)
+bones/9/rotation = Quaternion(-0.0017509691, -0.0051723775, -0.03781932, 0.9992697)
+bones/10/position = Vector3(-0.03957715, 0.40627813, 0.09259967)
+bones/10/rotation = Quaternion(0.07732936, 1.150998e-07, 1.07979524e-07, 0.9970057)
+bones/11/rotation = Quaternion(1.4156097e-07, -9.31376e-10, 5.432546e-09, 1)
+bones/12/position = Vector3(-0.03355628, 0.4363167, 0.028986758)
+bones/12/rotation = Quaternion(0.008849124, 1.1581962e-07, 5.59241e-10, 0.99996084)
+bones/13/rotation = Quaternion(-1.2107199e-07, 1.6298648e-09, 1.8412464e-08, 1)
+bones/14/position = Vector3(-0.014387559, 0.3918139, -0.10966437)
+bones/14/rotation = Quaternion(-0.009091475, -1.1926494e-09, -9.0240215e-09, 0.9999587)
+bones/15/rotation = Quaternion(2.0489092e-07, 3.0268876e-09, 2.3148388e-09, 1)
+bones/16/position = Vector3(-0.028915005, 0.43579072, -0.044531938)
+bones/16/rotation = Quaternion(0.013121468, -3.1940492e-09, 1.3562926e-08, 0.99991393)
+bones/17/rotation = Quaternion(-6.1932994e-08, -1.8825208e-13, 1.0251546e-09, 1)
+bones/18/rotation = Quaternion(0.4066934, 1.16293926e-07, 5.8687516e-07, 0.9135647)
+bones/21/rotation = Quaternion(-0.12292901, 0.100378126, -0.028927915, 0.9869022)
+bones/22/rotation = Quaternion(0.7191066, -0.11148789, 0.09954971, 0.6786355)
+bones/23/rotation = Quaternion(0.057977114, -0.09409129, -0.018607123, 0.99369985)
+bones/24/rotation = Quaternion(-0.010563878, -0.013961343, 0.112785205, 0.9934651)
+bones/26/position = Vector3(0.054155704, 0.45894378, 0.017062012)
+bones/26/rotation = Quaternion(0.0037404036, 0.17242017, 0.07874096, 0.9818642)
+bones/27/rotation = Quaternion(0.08300569, -0.19967435, -0.038492523, 0.97558117)
+bones/28/position = Vector3(-0.013551083, 0.38521984, -0.106448)
+bones/28/rotation = Quaternion(0.009134717, 0.15734655, 0.07792825, 0.9844216)
+bones/29/rotation = Quaternion(0.049811006, -0.2109066, -0.035365503, 0.9755955)
+bones/30/position = Vector3(0.026333991, 0.42789906, -0.059825025)
+bones/30/rotation = Quaternion(0.024263531, 0.16394752, 0.07526897, 0.98329407)
+bones/31/rotation = Quaternion(0.06815527, -0.20588844, -0.030366411, 0.9757268)
+bones/32/rotation = Quaternion(0.17661905, -0.22026972, 0.08184896, 0.9558178)
+
+[node name="Hat" parent="Leprechaun2/Leprechaun/Skeleton3D" index="0" unique_id=895087883]
+transform = Transform3D(0.99883586, 0.00040367572, 0.048234995, -0.018124236, 0.9298351, 0.36752957, -0.044702236, -0.3679758, 0.92876, 0.0025873673, 0.11301887, 0.033993095)
+
+[node name="Cube" parent="Leprechaun2/Leprechaun/Skeleton3D/Hat" index="0" unique_id=1198082605]
+material_overlay = SubResource("StandardMaterial3D_wwfse")
+
+[node name="LeftEye" parent="Leprechaun2/Leprechaun/Skeleton3D" index="1" unique_id=1016831114]
+transform = Transform3D(0.7701505, 8.6613e-08, 0.6378621, 0.6304652, -0.15185001, -0.76121944, 0.096859425, 0.98840344, -0.1169475, 0.097169146, 0.049818255, 0.09651132)
+
+[node name="RightEye" parent="Leprechaun2/Leprechaun/Skeleton3D" index="2" unique_id=1637316757]
+transform = Transform3D(0.73135644, 1.5087426e-07, -0.68199545, -0.6740868, -0.15184984, -0.72287524, -0.103561014, 0.9884037, -0.11105627, -0.097264275, 0.052640595, 0.0853215)
+
+[node name="Head" parent="Leprechaun2/Leprechaun/Skeleton3D" index="3" unique_id=1367115940]
+transform = Transform3D(0.9998477, 0.017203905, -0.002902406, -0.013409006, 0.6513002, -0.7587016, -0.011162293, 0.75862515, 0.6514316, -0.0021472704, -0.06622362, -0.17478599)
+
+[node name="Quadsphere" parent="Leprechaun2/Leprechaun/Skeleton3D/Head" index="0" unique_id=1842191383]
+material_overlay = SubResource("StandardMaterial3D_cxrok")
+
+[node name="RWrist" type="BoneAttachment3D" parent="Leprechaun2/Leprechaun/Skeleton3D" index="4" unique_id=1779237086]
+transform = Transform3D(0.028068006, -0.062926374, 0.9976232, 0.9954938, -0.088671684, -0.03360118, 0.09057534, 0.9940711, 0.060154006, -1.2380625, -0.33363962, 0.18728673)
+bone_name = "RWrist"
+bone_idx = 23
+
+[node name="Area3D" type="Area3D" parent="Leprechaun2/Leprechaun/Skeleton3D/RWrist" unique_id=1902904265]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Leprechaun2/Leprechaun/Skeleton3D/RWrist/Area3D" unique_id=619434102]
+transform = Transform3D(0.9999995, 4.9502447e-09, -1.3445458e-09, -3.8660843e-09, 0.9999997, -5.9604645e-08, -1.5673152e-09, 0, 0.99999976, 0.005348362, 0.1973753, -0.0019344687)
+shape = SubResource("BoxShape3D_lxyyf")
+
+[node name="Body" parent="Leprechaun2/Leprechaun/Skeleton3D" index="5" unique_id=2105825192]
+material_overlay = SubResource("StandardMaterial3D_ukjjc")
+
+[node name="LWrist" type="BoneAttachment3D" parent="Leprechaun2/Leprechaun/Skeleton3D" index="6" unique_id=691600464]
+transform = Transform3D(0.13518064, -0.06639503, -0.9885937, -0.98176134, -0.14359044, -0.12460275, -0.13367964, 0.98740715, -0.08459473, 1.0439835, -0.34714156, 0.5710223)
+bone_name = "LWrist"
+bone_idx = 9
+
+[node name="Area3D" type="Area3D" parent="Leprechaun2/Leprechaun/Skeleton3D/LWrist" unique_id=1302622186]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Leprechaun2/Leprechaun/Skeleton3D/LWrist/Area3D" unique_id=1075635449]
+transform = Transform3D(0.9999995, 4.9502447e-09, -1.3445458e-09, -3.8660843e-09, 0.9999997, -5.9604645e-08, -1.5673152e-09, 0, 0.99999976, 0.005348362, 0.1973753, -0.0019344687)
+shape = SubResource("BoxShape3D_lxyyf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=12450745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.570324, -7.1195374)
+shape = SubResource("CylinderShape3D_rylvo")
+
+[connection signal="body_entered" from="Leprechaun2/Leprechaun/Skeleton3D/RWrist/Area3D" to="." method="OnHandBodyEntered"]
+[connection signal="body_entered" from="Leprechaun2/Leprechaun/Skeleton3D/LWrist/Area3D" to="." method="OnHandBodyEntered"]
+
+[editable path="Leprechaun2"]

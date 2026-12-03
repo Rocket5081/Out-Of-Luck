@@ -8,7 +8,7 @@ public partial class AxeHead : Projectile
 	[Export] public float ReturnSpeed = 45.0f;
 	[Export] public float ReturnAcceleration = 40.0f;
 	[Export] public float CatchDistance = 0.75f;
-	[Export] public float MaxOutboundTime = 5.0f;
+	[Export] public float MaxOutboundTime = 3.0f;
 
 	public Marker3D ReturnTarget;
 
@@ -70,7 +70,7 @@ public partial class AxeHead : Projectile
 		StartReturning();
 	}
 
-	private void StartReturning()
+	public void StartReturning()
 	{
 		_returning = true;
         particles.Emitting = false;
